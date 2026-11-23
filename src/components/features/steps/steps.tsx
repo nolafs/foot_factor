@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { type VerticalStepsWithImagesSliceDefaultPrimaryStepsItem } from '@/prismic-types';
 import SectionContent from '@/components/features/section/section-content';
 import gsap from 'gsap';
@@ -7,6 +7,7 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { PrismicNextImage } from '@prismicio/next';
 import StepsProgress from '@/components/features/steps/steps-progress';
+import { useScrollTriggerAutoRefresh } from '@/lib/hooks/use-scroll-trigger-auto-refresh';
 import { cn } from '@/lib/utils';
 
 if (typeof window !== 'undefined') {
@@ -22,12 +23,16 @@ export const Steps = ({ data, sectionPadding }: StepsProps) => {
   const contentRef = React.useRef<HTMLDivElement>(null);
   const listRef = React.useRef<HTMLUListElement>(null);
   const progressRef = React.useRef<HTMLDivElement>(null);
-  const [currentProgress, setCurrentProgress] = useState(0);
+  const circleRef = React.useRef<SVGCircleElement>(null);
   const [currentStep, setCurrentStep] = useState(1);
 
   useGSAP(
     () => {
       if (!contentRef.current || !listRef.current) return;
+
+      const setRingProgress = (progress: number) => {
+        if (circleRef.current) circleRef.current.style.strokeDashoffset = `${100 - progress * 100}`;
+      };
 
       const mediaQuery = gsap.matchMedia();
 
@@ -38,13 +43,9 @@ export const Steps = ({ data, sectionPadding }: StepsProps) => {
           end: 'bottom bottom',
           scrub: 0.1,
           invalidateOnRefresh: true,
-          onUpdate: self => {
-            const progress = Math.round(self.progress * 100);
-            setCurrentProgress(progress);
-          },
-          onRefresh: self => {
-            setCurrentProgress(Math.round(self.progress * 100));
-          },
+          // Write the ring directly — React state here would re-render the whole list every scroll frame
+          onUpdate: self => setRingProgress(self.progress),
+          onRefresh: self => setRingProgress(self.progress),
         });
 
         const pinTrigger = ScrollTrigger.create({
@@ -74,33 +75,7 @@ export const Steps = ({ data, sectionPadding }: StepsProps) => {
     },
   );
 
-  // Pin start/end positions are measured once. Content above this section that changes height
-  // after init (lazy images, fonts, client-rendered sections) makes them stale, so the cards pin
-  // too early and jump up over the previous section. Re-measure whenever the page height changes.
-  useEffect(() => {
-    let lastHeight = document.documentElement.scrollHeight;
-    let timeout: ReturnType<typeof setTimeout>;
-
-    const recordHeight = () => {
-      lastHeight = document.documentElement.scrollHeight;
-    };
-    ScrollTrigger.addEventListener('refresh', recordHeight);
-
-    const observer = new ResizeObserver(() => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => {
-        if (document.documentElement.scrollHeight !== lastHeight) ScrollTrigger.refresh();
-      }, 150);
-    });
-    observer.observe(document.body);
-    void document.fonts.ready.then(() => ScrollTrigger.refresh());
-
-    return () => {
-      clearTimeout(timeout);
-      observer.disconnect();
-      ScrollTrigger.removeEventListener('refresh', recordHeight);
-    };
-  }, []);
+  useScrollTriggerAutoRefresh();
 
   const updateStep = React.useCallback((stepNumber: number) => {
     setCurrentStep(stepNumber);
@@ -130,7 +105,7 @@ export const Steps = ({ data, sectionPadding }: StepsProps) => {
               }></div>
           </>
         )}
-        <StepsProgress percentage={currentProgress} text={currentStep} />
+        <StepsProgress circleRef={circleRef} text={currentStep} />
       </div>
 
       <div

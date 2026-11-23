@@ -46,19 +46,15 @@ interface NavigationSubProps {
 export default function NavigationMenuSub({ navigation, settings, navigationItems }: NavigationSubProps) {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
-  const [prevScroll, setPrevScroll] = useState(0);
 
-  function update(latest: number, prev: number): void {
+  // Only the boolean lives in React state, so the header re-renders on direction changes, not every scroll frame
+  useMotionValueEvent(scrollY, 'change', (latest: number) => {
+    const prev = scrollY.getPrevious() ?? 0;
     if (latest < prev) {
       setHidden(false);
     } else if (latest > 100 && latest > prev) {
       setHidden(true);
     }
-  }
-
-  useMotionValueEvent(scrollY, 'change', (latest: number) => {
-    update(latest, prevScroll);
-    setPrevScroll(latest);
   });
 
   return (

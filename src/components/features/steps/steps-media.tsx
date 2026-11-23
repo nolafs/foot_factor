@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { useScrollTriggerAutoRefresh } from '@/lib/hooks/use-scroll-trigger-auto-refresh';
 
 import {
   type VerticalStepsWithImagesSliceVideoVerticalStepperPrimary,
@@ -75,14 +76,7 @@ export const StepsMedia = ({ data }: StepsMediaProps) => {
     ScrollTrigger.refresh();
   }, [data]);
 
-  useEffect(() => {
-    const handleResize = () => {
-      ScrollTrigger.refresh();
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  useScrollTriggerAutoRefresh();
 
   return (
     <div ref={contentRef} className={'relative isolate z-0 w-full overflow-hidden'}>
@@ -113,7 +107,7 @@ export const StepsMedia = ({ data }: StepsMediaProps) => {
           {data.steps.map((step, idx) => (
             <StepMedia key={'video_stepper' + idx} index={idx} totalItems={data.steps.length} data={step} />
           ))}
-          <li className={'relative h-svh'}></li>
+          <li className={'relative h-screen'}></li>
         </ul>
       </div>
     </div>
@@ -167,13 +161,14 @@ const StepMedia = ({ data, index, totalItems }: StepMediaProps) => {
       }
 
       // Each card stays pinned long enough for all subsequent cards to scroll in.
-      // Formula: (totalItems - index) × 100vh gives card 0 the most scroll budget,
+      // Formula: (totalItems - index) × card height gives card 0 the most scroll budget,
       // each later card progressively less. The trailing spacer <li> provides the
-      // last card its own 100vh dwell window.
+      // last card its own 100vh dwell window. Uses the card's measured height (100vh) rather
+      // than '%' (window.innerHeight): on mobile the two differ and the stack drifts apart.
       ScrollTrigger.create({
         trigger: card,
         start: 'top top',
-        end: `+=${(totalItems - index) * 100}%`,
+        end: () => `+=${(totalItems - index) * card.offsetHeight}`,
         pin: true,
         pinSpacing: false,
         anticipatePin: 1,
@@ -209,7 +204,7 @@ const StepMedia = ({ data, index, totalItems }: StepMediaProps) => {
             scrollTrigger: {
               trigger: card,
               start: 'top top',
-              end: '+=100%',
+              end: () => `+=${card.offsetHeight}`,
               scrub: 1.5,
               invalidateOnRefresh: true,
             },
@@ -226,10 +221,6 @@ const StepMedia = ({ data, index, totalItems }: StepMediaProps) => {
     },
     { scope: cardRef, dependencies: [index, totalItems] },
   );
-
-  useEffect(() => {
-    ScrollTrigger.refresh();
-  }, [data]);
 
   return (
     <li ref={cardRef} className={cn('relative isolate')} style={{ zIndex: index }}>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { type RefObject, useRef } from 'react';
 
 const StepsProgress = ({
   percentage = 0,
@@ -14,29 +14,28 @@ const StepsProgress = ({
   duration = 0.3,
   className = '',
   style = {},
+  circleRef,
+}: {
+  percentage?: number;
+  size?: number;
+  strokeWidth?: number;
+  color?: string;
+  backgroundColor?: string;
+  textColor?: string;
+  text?: number;
+  showText?: boolean;
+  duration?: number;
+  className?: string;
+  style?: React.CSSProperties;
+  /** Progress circle. Uses pathLength=100, so set style.strokeDashoffset to `100 - percent` to drive it directly. */
+  circleRef?: RefObject<SVGCircleElement | null>;
 }) => {
-  const circleRef = useRef<SVGCircleElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Calculate circle properties
   const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
   const center = size / 2;
-
-  // Calculate the offset based on percentage
-  const offset = circumference - (percentage / 100) * circumference;
-
-  // Smooth update without animation jumps
-  useEffect(() => {
-    const circle = circleRef.current;
-    if (!circle) return;
-
-    // Use requestAnimationFrame for smooth updates synced with browser paint
-    requestAnimationFrame(() => {
-      circle.style.strokeDashoffset = `${offset}`;
-    });
-  }, [offset]);
 
   return (
     <div
@@ -65,13 +64,10 @@ const StepsProgress = ({
           stroke={color}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={circumference}
+          pathLength={100}
+          strokeDasharray={100}
+          strokeDashoffset={100 - percentage}
           transform={`rotate(-90 ${center} ${center})`}
-          style={{
-            transition: 'stroke-dashoffset 0.1s linear',
-            willChange: 'stroke-dashoffset',
-          }}
         />
 
         <circle cx={center} cy={center} r={radius} fill="white" />

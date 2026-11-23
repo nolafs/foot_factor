@@ -3,7 +3,6 @@ import React, { useRef, useState } from 'react';
 import { type TeamCarouselSliceDefaultPrimaryMembersItem } from '@/prismic-types';
 import TeamCard from '@/components/features/slider/team-slider/team-card';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
-import useMeasure from 'react-use-measure';
 import { clsx } from 'clsx';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
@@ -16,7 +15,6 @@ interface TeamSliderProps {
 export const TeamSlider = ({ data }: TeamSliderProps) => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const { scrollX } = useScroll({ container: scrollRef });
-  const [setReferenceWindowRef, bounds] = useMeasure();
   const [activeIndex, setActiveIndex] = useState(0);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [currentVideoId, setCurrentVideoId] = useState<string | null>(null);
@@ -39,7 +37,7 @@ export const TeamSlider = ({ data }: TeamSliderProps) => {
   };
 
   return (
-    <div ref={setReferenceWindowRef} className={'relative'}>
+    <div className={'relative'}>
       <div
         ref={scrollRef}
         className={clsx([
@@ -55,8 +53,7 @@ export const TeamSlider = ({ data }: TeamSliderProps) => {
               data={member}
               id={videoId}
               key={videoId}
-              scrollX={scrollX}
-              bounds={bounds}
+              root={scrollRef}
               currentExpanded={expandedId}
               onExpand={onExpand}
               onClick={() => scrollTo(idx)}

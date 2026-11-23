@@ -4,6 +4,7 @@ import React, {useRef, useMemo, useEffect, useState} from 'react';
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useScroll,
   useSpring,
@@ -25,6 +26,7 @@ export const FeatureTickerList = ({data, baseVelocity = 10}: FeatureTickerListPr
   const containerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [contentWidth, setContentWidth] = useState<number>(0);
+  const isInView = useInView(containerRef);
 
   const baseX = useMotionValue(0);
   const {scrollY} = useScroll();
@@ -64,6 +66,9 @@ export const FeatureTickerList = ({data, baseVelocity = 10}: FeatureTickerListPr
   const x = useTransform(baseX, (v) => contentWidth > 0 ? `${wrap(0, -contentWidth, v)}%` : `${v}%`);
 
   useAnimationFrame((t, delta) => {
+    // Skip work while the ticker is off-screen
+    if (!isInView) return;
+
     let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
 
     if (velocityFactor.get() < 0) {

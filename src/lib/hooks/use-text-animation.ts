@@ -45,7 +45,8 @@ export const useTextAnimation = (options: UseTextAnimationOptions = {}) => {
       stagger: 0.08,
       ease: 'power2.out',
     },
-    splitType = 'words,chars, lines',
+    // Word-level split: scrubbing opacity per character repaints hundreds of nodes every scroll frame
+    splitType = 'words',
     refreshOnResize = true,
     refreshDelay = 100,
   } = options;
@@ -123,7 +124,7 @@ export const useTextAnimation = (options: UseTextAnimationOptions = {}) => {
             },
           })
           .fromTo(
-            splits.chars,
+            splits.words,
             { opacity: animation.fromOpacity },
             {
               opacity: animation.toOpacity,
