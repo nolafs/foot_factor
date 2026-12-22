@@ -1,3 +1,10 @@
+## [1.14.1](https://github.com/nolafs/foot_factor/compare/v1.14.0...v1.14.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* 301 redirect footfactor.netlify.app to footfactor.com ([f9d2cbc](https://github.com/nolafs/foot_factor/commit/f9d2cbc184eaccbffd417b3fba44656a64f11d83))
+
 # [1.14.0](https://github.com/nolafs/foot_factor/compare/v1.13.0...v1.14.0) (2026-12-22)
 
 
