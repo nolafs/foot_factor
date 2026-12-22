@@ -1,4 +1,10 @@
 [[redirects]]
+  from = "https://footfactor.netlify.app/*"
+  to = "https://footfactor.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/_next/image"
   to = "/.netlify/images?url=:url&w=:width&q=:quality"
   status = 200
