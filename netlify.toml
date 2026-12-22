@@ -344,6 +344,147 @@ status = 301
 force = true
 
 [[redirects]]
+from = "/resources/blog/foot-factors-way-working"
+to = "/about-us"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/ski-boots-fitting-problems"
+to = "/services/orthotics/skiing"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/evaluation-sports-plantar-orthotics-running"
+to = "/services/orthotics/running--trail-orthotics"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/shin-splints"
+to = "/services/podiatry"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/plantar-fasciitis"
+to = "/conditions/foot/plantar-fasciitis"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/connection-feet-posture"
+to = "/services/gait-analysis"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/anterior-knee-pain-patella-femoral-runners-knee"
+to = "/resources/blog/anterior-knee-pain-patella-femoral-syndrome-runners-knee"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/patellofemoral-pain"
+to = "/resources/blog/anterior-knee-pain-patella-femoral-syndrome-runners-knee"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/all-i-want-for-christmas-is-happy-feet"
+to = "/resources/blog/5-best-stocking-fillers-for-runners-who-want-to-look-after-their-feet"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/give-the-gift-of-comfort-this-christmas"
+to = "/resources/blog/5-best-stocking-fillers-for-runners-who-want-to-look-after-their-feet"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/gift-vouchers-2023"
+to = "/resources/blog/gift-vouchers"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/seasons-greetings"
+to = "/resources/blog"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/walking-for-wellbeing"
+to = "/services/orthotics/street"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/london-marathon-2021"
+to = "/services/orthotics/running--trail-orthotics"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/preparing-for-the-london-marathon-2024"
+to = "/services/orthotics/running--trail-orthotics"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/the-quick-answer-recognising-mortons-neuroma-sympt"
+to = "/resources/blog/mortons-neuroma-symptoms-and-treatment"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/understanding-plantar-fasciitis-causes-symptoms-and-treatment"
+to = "/resources/blog/plantar-fasciitis-symptoms-causes-treatment"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/bunions-causes-symptoms-treatment-prevention"
+to = "/resources/blog/bunion-pain-causes-and-treatment"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/this-green-and-pleasant-land-staycation"
+to = "/resources/blog/hiking-trails-near-london"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/from-wimbledon-to-euro-2020-to-the-olympics-orthotics"
+to = "/services/orthotics-insoles"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/ski-definition"
+to = "/services/orthotics/skiing"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/orthotics-for-ski-orthotics"
+to = "/services/orthotics/skiing"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/ski-orthotics"
+to = "/services/orthotics/skiing"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/the-importance-of-bespoke-orthotics-in-your-ski-boots"
+to = "/services/orthotics/skiing"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/cycling-orthotics"
+to = "/services/orthotics/cycling"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/hiking-orthotics"
+to = "/resources/blog/bespoke-hiking-orthotics"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/back-to-school-orthotics"
+to = "/services/orthotics-insoles"
+status = 301
+force = true
+[[redirects]]
+from = "/resources/blog/choosing-the-right-footwear-for-your-holiday"
+to = "/services/orthotics/street"
+status = 301
+force = true
+
+[[redirects]]
   from = "/what-we-do/"
   to = "/about-us"
   status = 301
