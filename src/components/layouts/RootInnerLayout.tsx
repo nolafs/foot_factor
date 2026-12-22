@@ -1,7 +1,7 @@
 'use client';
 
 import { IS_GTM_ENABLED } from '@/lib/tracking/config.tracking';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useState, useSyncExternalStore } from 'react';
 import CookieConsent, { getCookieConsentValue } from 'react-cookie-consent';
 import { motion } from 'framer-motion';
 import { trackingConfig } from '@/lib/tracking/config.tracking';
@@ -13,13 +13,14 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import Script from 'next/script';
 
 export const RootInnerLayout = ({ children }: { children: ReactNode }) => {
-  const [consent, setConsent] = useState<boolean>(false);
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setConsent(getCookieConsentValue(trackingConfig.cookieBannerCookieName) === 'true');
-    setIsMounted(true);
-  }, []);
+  const [consent, setConsent] = useState<boolean>(
+    () => typeof window !== 'undefined' && getCookieConsentValue(trackingConfig.cookieBannerCookieName) === 'true',
+  );
+  const isMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   return (
     <>
