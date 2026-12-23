@@ -741,6 +741,112 @@ force = true
     status = 301
     force = true
 
+[[redirects]]
+  from = "/conditions/bone-bruise"
+  to = "/conditions/knee/bone-bruise"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/ankle-sprain"
+  to = "/conditions/ankle/ankle-sprain"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/femoroacetabular-impingement"
+  to = "/conditions/hip/femoroacetabular-impingement"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/thickened-or-deformed-nails"
+  to = "/conditions/other-conditions-we-treat/thickened-or-deformed-nails"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/hip-dysplasia"
+  to = "/conditions/hip/hip-dysplasia"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/radiculopathy"
+  to = "/conditions/lower-back/radiculopathy"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/herniated-disc-slipped-or-ruptured-disc"
+  to = "/conditions/lower-back/herniated-disc-slipped-or-ruptured-disc"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/sinus-tarsi-syndrome"
+  to = "/conditions/foot/sinus-tarsi-syndrome"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/peroneal-tendonitis-treatment-london"
+  to = "/conditions/foot/peroneal-tendonitis-treatment-london"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/osteoarthritis-of-the-ankle"
+  to = "/conditions/ankle/osteoarthritis-of-the-ankle"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/iliotibial-it-band-syndrome"
+  to = "/conditions/knee/iliotibial-it-band-syndrome"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/meniscus-tear"
+  to = "/conditions/knee/meniscus-tear"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/foot-condition-bunions"
+  to = "/conditions/foot/foot-condition-bunions"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/mortons-neuroma-podiatrist-london"
+  to = "/conditions/foot/mortons-neuroma-podiatrist-london"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/labral-tear"
+  to = "/conditions/hip/labral-tear"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conditions/sciatica"
+  to = "/conditions/lower-back/sciatica"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/what-we-do/foot-scanning"
+  to = "/services/3d-printed-orthotics"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/bespoke-orthotics-for-achilles-tendonitis"
+  to = "/resources/blog/tendonitis-orthotics"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/msk-podiatry-london"
+  to = "/treatments/msk-podiatry"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/gait-biomechanical-analysis"
+  to = "/services/gait-analysis"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/routine-footcare-london"
+  to = "/services/foot-care"
+  status = 301
+  force = true
+
 [[headers]]
 for = "/*"
   [headers.values]
