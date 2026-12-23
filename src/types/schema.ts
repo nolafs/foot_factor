@@ -9,9 +9,17 @@ import {
   type MedicalProcedure,
   type WebPage
 } from 'schema-dts';
-import {type PostsDocument} from '@/prismic-types';
+import {asLink} from '@prismicio/client';
+import {type PostsDocument, type SettingsDocumentData} from '@/prismic-types';
 
-export const JSONLD: WithContext<MedicalWebPage> = {
+// sameAs/telephone come from Prismic Settings so they can't drift from the real contact details.
+function getSameAs(settings?: SettingsDocumentData): string[] {
+  return (settings?.social_media ?? [])
+    .map(item => asLink(item.url))
+    .filter((url): url is string => Boolean(url));
+}
+
+export const getJSONLD = (settings?: SettingsDocumentData): WithContext<MedicalWebPage> => ({
   '@context': 'https://schema.org',
   '@type': 'MedicalWebPage',
   mainEntityOfPage: {
@@ -39,7 +47,7 @@ export const JSONLD: WithContext<MedicalWebPage> = {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+44 20 7946 0123',
+      telephone: settings?.telephone ?? '',
       contactType: 'Patient Inquiries',
       areaServed: 'GB',
       availableLanguage: ['English'],
@@ -49,7 +57,7 @@ export const JSONLD: WithContext<MedicalWebPage> = {
     '@type': 'SearchAction',
     target: 'https://footfactor.com/search?q={search_term_string}',
   },
-};
+});
 
 export const CONTACTJSONLD: WithContext<ContactPage> = {
   '@context': 'https://schema.org',
@@ -86,34 +94,31 @@ export const CONTACTJSONLD: WithContext<ContactPage> = {
   },
 };
 
-export const ABOUTUSJSONLD: WithContext<Organization> = {
+export const getAboutUsJSONLD = (settings?: SettingsDocumentData): WithContext<Organization> => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Foot Factor',
-  url: 'https://footfactor.com/about-us',
+  url: 'https://footfactor.com/',
   logo: 'https://footfactor.com/share-img.png',
   description:
       'Foot Factor is a leading podiatry and orthotics clinic in London, providing expert sports podiatry assessments and same-day custom orthotics to help clients achieve peak performance and recovery.',
-  sameAs: [
-    'https://www.instagram.com/footfactor',
-    'https://www.facebook.com/footfactor',
-    // Add real social profiles if available
-  ],
+  // Pulled from Prismic Settings → Social Media so new profiles (Doctify, Trustpilot, Google Business Profile, etc.) show up as soon as they're added there.
+  sameAs: getSameAs(settings),
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'Customer Support',
-    telephone: '+44 20 7946 0123',
+    telephone: settings?.telephone ?? '',
     areaServed: 'GB',
     availableLanguage: ['English'],
   },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '5th Floor, Edinburgh House, 40 Great Portland Street',
+    streetAddress: '4th Floor, Edinburgh House, 40 Great Portland Street',
     addressLocality: 'London',
     postalCode: 'W1W 7LZ',
     addressCountry: 'GB',
   },
-};
+});
 
 export const TESTIMONIALJSONLD = {
   '@context': 'https://schema.org',
@@ -273,5 +278,3 @@ export const BLOGJSONLD = (featurePosts: PostsDocument[]): WithContext<Blog> => 
     })) as BlogPosting[],
   };
 };
-
-export default JSONLD;

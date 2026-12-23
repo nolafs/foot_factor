@@ -1,7 +1,7 @@
 import {
-  JSONLD,
+  getJSONLD,
   CONTACTJSONLD,
-  ABOUTUSJSONLD,
+  getAboutUsJSONLD,
   TESTIMONIALJSONLD,
   FAQJSONLD,
   ORTHOTICSJSONLD,
@@ -9,26 +9,30 @@ import {
   FOOTCAREJSONLD,
   NEWPATIENTJSONLD,
 } from '@/types/schema';
-
-const schemaMap: Record<string, object> = {
-  'contact-us': CONTACTJSONLD,
-  'about-us': ABOUTUSJSONLD,
-  'faqs': FAQJSONLD,
-  'orthotics-insoles': ORTHOTICSJSONLD,
-  'podiatry': PODIATRYJSONLD,
-  'foot-care': FOOTCAREJSONLD,
-  'case-studies--testimonials' : TESTIMONIALJSONLD,
-  'new-patient' : NEWPATIENTJSONLD,
-  'default': JSONLD, // Fallback schema
-  // Add more as needed
-};
+import { createClient } from '@/prismicio';
 
 type Props = {
   uid: string;
 };
 
-export default function SchemaInjector({uid}: Props) {
-  const schema = schemaMap[uid] ?? JSONLD;
+export default async function SchemaInjector({uid}: Props) {
+  const client = createClient();
+  const settings = await client.getSingle('settings');
+
+  const schemaMap: Record<string, object> = {
+    'contact-us': CONTACTJSONLD,
+    'about-us': getAboutUsJSONLD(settings.data),
+    'faqs': FAQJSONLD,
+    'orthotics-insoles': ORTHOTICSJSONLD,
+    'podiatry': PODIATRYJSONLD,
+    'foot-care': FOOTCAREJSONLD,
+    'case-studies--testimonials' : TESTIMONIALJSONLD,
+    'new-patient' : NEWPATIENTJSONLD,
+    'default': getJSONLD(settings.data), // Fallback schema
+    // Add more as needed
+  };
+
+  const schema = schemaMap[uid] ?? getJSONLD(settings.data);
 
   return (
       <script
