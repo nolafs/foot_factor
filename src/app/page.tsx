@@ -4,14 +4,15 @@ import {SliceZone} from '@prismicio/react';
 import {notFound} from 'next/navigation';
 import {createClient} from '@/prismicio';
 
-import JSONLD from '@/types/schema';
+import { getJSONLD } from '@/types/schema';
 import Script from 'next/script';
 
 export default async function HomePage() {
   const client = createClient();
   const page = await client.getSingle('home').catch(() => notFound());
+  const settings = await client.getSingle('settings');
 
-  const jsonLd = JSONLD;
+  const jsonLd = getJSONLD(settings.data);
 
   return (
       <main className={'min-h-svh w-full overflow-hidden'}>

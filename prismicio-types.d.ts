@@ -2334,7 +2334,7 @@ export interface SettingsDocumentDataSocialMediaItem {
 	 * - **API ID Path**: settings.social_media[].type
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	type: prismic.SelectField<"facebook" | "instagram" | "twitter" | "gitHub" | "youtube" | "tiktok" | "linkedin">;
+	type: prismic.SelectField<"facebook" | "instagram" | "twitter" | "gitHub" | "youtube" | "tiktok" | "linkedin" | "doctify" | "trustpilot" | "googleBusinessProfile">;
 	
 	/**
 	 * Name field in *Settings → Social Media*
