@@ -23,6 +23,7 @@ export async function generateMetadata(
   const { cat } = await params;
   const client = createClient();
   const page = await client.getSingle('conditions').catch(() => notFound());
+  await client.getByUID('condition_category', cat).catch(() => notFound());
 
   let pageTitle = '';
   const parentMeta = await parent;
@@ -55,30 +56,15 @@ export async function generateMetadata(
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { cat } = await params;
-  const filters = [];
   const client = createClient();
   const page = await client.getSingle('conditions').catch(() => notFound());
-  const categoryDocs = await client
-    .getAllByType('condition_category', {
-      filters: [filter.at('my.condition_category.uid', cat)],
-    })
-    .catch(() => notFound());
-
-  const categoryIds = categoryDocs?.map(doc => doc.id);
-  const categoryNames = categoryDocs?.map(doc => doc.data.name);
-  const currentCategory = categoryNames && categoryNames.length > 0 ? categoryNames[0] : 'All Conditions';
-
-  if (categoryIds && categoryIds.length > 0) {
-    const categoryId = categoryIds[0];
-    if (categoryId) {
-      filters.push(filter.at('my.condition.category', categoryId));
-    }
-  }
+  const category = await client.getByUID('condition_category', cat).catch(() => notFound());
+  const currentCategory = category.data.name ?? 'All Conditions';
 
   const conditions = await client
     .getAllByType('condition', {
       fetchLinks: ['my.condition.category'],
-      filters: [...filters],
+      filters: [filter.at('my.condition.category', category.id)],
     })
     .catch(e => {
       console.error('Error fetching conditions for category:', e);
@@ -129,9 +115,11 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 export async function generateStaticParams() {
   const client = createClient();
 
-  const pages = await client.getAllByType('condition');
+  const categories = await client.getAllByType('condition_category');
 
-  return pages.map(page => {
-    return { uid: page.uid };
+  return categories.map(category => {
+    return { cat: category.uid };
   });
 }
+
+export const dynamicParams = false;
