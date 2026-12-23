@@ -1,3 +1,15 @@
+# [1.15.0](https://github.com/nolafs/foot_factor/compare/v1.14.3...v1.15.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* 301 redirect /case-studies--testimonials to canonical URL ([66859a0](https://github.com/nolafs/foot_factor/commit/66859a0ce08fabd94e10c33a5b3dc60931f6e3bd))
+
+
+### Features
+
+* add client-requested 301 redirects for retired condition/service URLs ([d9a8759](https://github.com/nolafs/foot_factor/commit/d9a87593d3598ff48f2b514565d409f48cc25dc8))
+
 ## [1.14.3](https://github.com/nolafs/foot_factor/compare/v1.14.2...v1.14.3) (2026-12-23)
 
 
