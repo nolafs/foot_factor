@@ -1,3 +1,10 @@
+## [1.14.2](https://github.com/nolafs/foot_factor/compare/v1.14.1...v1.14.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* source Organization/Article schema from Prismic, remove fake phone number ([11eab44](https://github.com/nolafs/foot_factor/commit/11eab446c34fefeaaba80244f5ce689f0430c171))
+
 ## [1.14.1](https://github.com/nolafs/foot_factor/compare/v1.14.0...v1.14.1) (2026-12-22)
 
 
