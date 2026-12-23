@@ -1,3 +1,10 @@
+## [1.14.3](https://github.com/nolafs/foot_factor/compare/v1.14.2...v1.14.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* 404 on unknown /conditions/:cat slugs ([4ff5f55](https://github.com/nolafs/foot_factor/commit/4ff5f55a67d7e502ee54b708ce2514c02769aead))
+
 ## [1.14.2](https://github.com/nolafs/foot_factor/compare/v1.14.1...v1.14.2) (2026-12-23)
 
 
