@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { type VerticalStepsWithImagesSliceDefaultPrimaryStepsItem } from '@/prismic-types';
 import SectionContent from '@/components/features/section/section-content';
 import gsap from 'gsap';
@@ -7,6 +7,7 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { PrismicNextImage } from '@prismicio/next';
 import StepsProgress from '@/components/features/steps/steps-progress';
+import { useScrollTriggerAutoRefresh } from '@/lib/hooks/use-scroll-trigger-auto-refresh';
 import { cn } from '@/lib/utils';
 
 if (typeof window !== 'undefined') {
@@ -21,12 +22,17 @@ interface StepsProps {
 export const Steps = ({ data, sectionPadding }: StepsProps) => {
   const contentRef = React.useRef<HTMLDivElement>(null);
   const listRef = React.useRef<HTMLUListElement>(null);
-  const [currentProgress, setCurrentProgress] = useState(0);
+  const progressRef = React.useRef<HTMLDivElement>(null);
+  const circleRef = React.useRef<SVGCircleElement>(null);
   const [currentStep, setCurrentStep] = useState(1);
 
   useGSAP(
     () => {
       if (!contentRef.current || !listRef.current) return;
+
+      const setRingProgress = (progress: number) => {
+        if (circleRef.current) circleRef.current.style.strokeDashoffset = `${100 - progress * 100}`;
+      };
 
       const mediaQuery = gsap.matchMedia();
 
@@ -37,17 +43,13 @@ export const Steps = ({ data, sectionPadding }: StepsProps) => {
           end: 'bottom bottom',
           scrub: 0.1,
           invalidateOnRefresh: true,
-          onUpdate: self => {
-            const progress = Math.round(self.progress * 100);
-            setCurrentProgress(progress);
-          },
-          onRefresh: () => {
-            setCurrentProgress(0);
-          },
+          // Write the ring directly — React state here would re-render the whole list every scroll frame
+          onUpdate: self => setRingProgress(self.progress),
+          onRefresh: self => setRingProgress(self.progress),
         });
 
         const pinTrigger = ScrollTrigger.create({
-          trigger: '#progress',
+          trigger: progressRef.current,
           start: 'center center',
           end: 'bottom bottom',
           endTrigger: contentRef.current,
@@ -73,12 +75,7 @@ export const Steps = ({ data, sectionPadding }: StepsProps) => {
     },
   );
 
-  useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-    });
-    return () => cancelAnimationFrame(id);
-  }, [data]);
+  useScrollTriggerAutoRefresh();
 
   const updateStep = React.useCallback((stepNumber: number) => {
     setCurrentStep(stepNumber);
@@ -87,6 +84,7 @@ export const Steps = ({ data, sectionPadding }: StepsProps) => {
   return (
     <div ref={contentRef} className={cn('relative isolate w-full', sectionPadding && 'mt-10')}>
       <div
+        ref={progressRef}
         id={'progress'}
         className={
           'pointer-events-none absolute left-0 top-0 z-10 hidden h-svh w-full items-center justify-center md:flex'
@@ -107,7 +105,7 @@ export const Steps = ({ data, sectionPadding }: StepsProps) => {
               }></div>
           </>
         )}
-        <StepsProgress percentage={currentProgress} text={currentStep} />
+        <StepsProgress circleRef={circleRef} text={currentStep} />
       </div>
 
       <div
@@ -269,11 +267,6 @@ const Step = ({ title, description, step_label, image, stepNum, onStepActive }: 
           duration: 1,
           ease: 'power2.out',
         });
-
-        //cleanup code
-        return () => {
-          ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-        };
       });
     },
     { scope: cardRef },
@@ -296,7 +289,7 @@ const Step = ({ title, description, step_label, image, stepNum, onStepActive }: 
       <div className="image flex items-center justify-center">
         {image && (
           <div className="aspect-h-1 aspect-w-1 max-h-[700px] w-full max-w-[700px] md:h-full">
-            <PrismicNextImage field={image} className="h-full w-full rounded-4xl object-cover" />
+            <PrismicNextImage field={image} loading="eager" className="h-full w-full rounded-4xl object-cover" />
           </div>
         )}
       </div>

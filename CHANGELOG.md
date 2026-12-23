@@ -1,3 +1,94 @@
+## [1.14.1](https://github.com/nolafs/foot_factor/compare/v1.14.0...v1.14.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* 301 redirect footfactor.netlify.app to footfactor.com ([f9d2cbc](https://github.com/nolafs/foot_factor/commit/f9d2cbc184eaccbffd417b3fba44656a64f11d83))
+
+# [1.14.0](https://github.com/nolafs/foot_factor/compare/v1.13.0...v1.14.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* animation performance and steps-media pin alignment ([6ec1d3b](https://github.com/nolafs/foot_factor/commit/6ec1d3b79910b8460b8b6c1bd1927aca2ef0575f))
+* avoid setState-in-effect lint error in RootInnerLayout ([7fc883b](https://github.com/nolafs/foot_factor/commit/7fc883b25a0dbaf28f47aff8a34e9d6aef59b0f2))
+* NEXT_PUBLIC_BASE_URL typo in article structured data ([c6a91eb](https://github.com/nolafs/foot_factor/commit/c6a91eb1ea0fec77d88f8fb5cf7721342067f5ff))
+* remove double-hop on legacy WordPress redirects ([6da4667](https://github.com/nolafs/foot_factor/commit/6da46679e86079793a13fb554698ad8ea767af5a))
+* steps section pinning at stale positions and jumping over previous section ([c5cd847](https://github.com/nolafs/foot_factor/commit/c5cd847d35a4d489bc9920f590eecf76afd4fc00)), closes [#progress](https://github.com/nolafs/foot_factor/issues/progress)
+
+
+### Features
+
+* add client-requested 301 redirects for retired blog posts ([d36323d](https://github.com/nolafs/foot_factor/commit/d36323de71fcc2288afe65f8a5782db15fc5da59))
+* add new redirect to site ([7e337cc](https://github.com/nolafs/foot_factor/commit/7e337cc462e36b2320f767d887dee54c506be818))
+* stepper slice ([6af30f1](https://github.com/nolafs/foot_factor/commit/6af30f11aceaa8529c2982e836948a38ec434fdf))
+* stepper slice ([aed002a](https://github.com/nolafs/foot_factor/commit/aed002ad8aa74b118e47bc45fb1af213591df87d))
+* treatment page ([fb51895](https://github.com/nolafs/foot_factor/commit/fb51895b6064cd35b2f4a0580cc3248a0dbf0ff3))
+* treatment page ([2c90e55](https://github.com/nolafs/foot_factor/commit/2c90e55fe4c0ce0b156702361848641f67ea8213))
+* treatment page ([a00cc9f](https://github.com/nolafs/foot_factor/commit/a00cc9fa09a2880e41ddc799cb1a5317a54487b5))
+* treatment page ([38bd547](https://github.com/nolafs/foot_factor/commit/38bd5473a51348404c7c6a0c8f8258e6e32656ef))
+* treatment page ([4457f86](https://github.com/nolafs/foot_factor/commit/4457f864425c3e245445b44138113159f9c813d3))
+* treatment page ([35266fb](https://github.com/nolafs/foot_factor/commit/35266fb813597ef0221a208d2fc14c0c82cf154a))
+* treatment page ([3395e67](https://github.com/nolafs/foot_factor/commit/3395e67ed339dca2652252edf9f7f2335cf1e012))
+* treatment page ([87c3e0b](https://github.com/nolafs/foot_factor/commit/87c3e0b76851bf638a8d38d6f9fdd061b73539a1))
+* treatment page ([84c622a](https://github.com/nolafs/foot_factor/commit/84c622a92948a90320c7cf507424ebb0c78c467b))
+* treatment page ([d981098](https://github.com/nolafs/foot_factor/commit/d981098bcb7db1b8ff6a9530b5c247891472eab2))
+* treatment page ([e63c9ef](https://github.com/nolafs/foot_factor/commit/e63c9ef54e22480a983c1adfc2036e868ab31935))
+* treatment page ([64b9e7f](https://github.com/nolafs/foot_factor/commit/64b9e7f014f37b2e63c56748f92a2dd36b1a7222))
+* treatment page ([aa59989](https://github.com/nolafs/foot_factor/commit/aa59989511e85e8d7efaffb0dff7774620e9b5da))
+* treatment page ([4d6388e](https://github.com/nolafs/foot_factor/commit/4d6388e58e7fd1e9e8928ed07a12de6f15231046))
+* treatment page ([736e057](https://github.com/nolafs/foot_factor/commit/736e057623b3e4de3b651e6e3d7bf0e02841fabe))
+* treatment slice ([0402d5e](https://github.com/nolafs/foot_factor/commit/0402d5ea125d986da497c70c4a23dc16a5fb8986))
+* treatment slice ([55c92a1](https://github.com/nolafs/foot_factor/commit/55c92a10648df6f68b30a737824c3eaab53e7156))
+* treatment slice ([a70bd73](https://github.com/nolafs/foot_factor/commit/a70bd73b37cfdde838413b4a2a93b75024744e8a))
+* treatment slice ([ce11540](https://github.com/nolafs/foot_factor/commit/ce11540cf1c1bb0a23ee2fb47b26d2fe55f49eab))
+
+# [1.13.0](https://github.com/nolafs/foot_factor/compare/v1.12.0...v1.13.0) (2026-05-26)
+
+
+### Features
+
+* treatment page ([1442dda](https://github.com/nolafs/foot_factor/commit/1442dda7fae1b185332572e08fc05c8325f6b603))
+* treatment page ([fc4b56f](https://github.com/nolafs/foot_factor/commit/fc4b56fca07803e21f190f1dda9c53fe30298634))
+
+# [1.12.0](https://github.com/nolafs/foot_factor/compare/v1.11.0...v1.12.0) (2026-05-26)
+
+
+### Features
+
+* treatment page ([aae5d2f](https://github.com/nolafs/foot_factor/commit/aae5d2f2e3a7de1b14fe2854c5834eca11fb0729))
+
+# [1.11.0](https://github.com/nolafs/foot_factor/compare/v1.10.0...v1.11.0) (2026-05-26)
+
+
+### Features
+
+* treatment page ([042cc5d](https://github.com/nolafs/foot_factor/commit/042cc5d6f0db34de7fc512a5c49283a7deaeca0b))
+
+# [1.10.0](https://github.com/nolafs/foot_factor/compare/v1.9.0...v1.10.0) (2026-05-25)
+
+
+### Features
+
+* treatment page ([2939320](https://github.com/nolafs/foot_factor/commit/2939320361fea1d2c9f07e97c4bfa73b50b699bc))
+
+# [1.9.0](https://github.com/nolafs/foot_factor/compare/v1.8.0...v1.9.0) (2026-05-22)
+
+
+### Features
+
+* treatment page ([00faf75](https://github.com/nolafs/foot_factor/commit/00faf75b7b26860b768580d9c2119d13fcf7ae07))
+* treatment page ([563440c](https://github.com/nolafs/foot_factor/commit/563440cc13bd81715ad0f644e78ab5bdebe315ac))
+* treatment page ([adca97d](https://github.com/nolafs/foot_factor/commit/adca97dad1b72d12bed438128aaea2436cd3f670))
+
+# [1.8.0](https://github.com/nolafs/foot_factor/compare/v1.7.0...v1.8.0) (2026-05-11)
+
+
+### Features
+
+* booking and contact form update ([a13589e](https://github.com/nolafs/foot_factor/commit/a13589e738b78534bc2a6071f22297f8a204e222))
+* booking and contact form update ([93d315c](https://github.com/nolafs/foot_factor/commit/93d315c20bf20c6b3bb7549b4ff4198b950f4c8d))
+
 # [1.7.0](https://github.com/nolafs/foot_factor/compare/v1.6.0...v1.7.0) (2026-05-11)
 
 

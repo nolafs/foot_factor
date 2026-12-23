@@ -1,11 +1,11 @@
 // src/lib/hooks/use-parallax.ts
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { useSpring, useMotionValue, type MotionValue } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { useSpring, useMotionValue, useScroll, type MotionValue } from 'framer-motion';
 
 type UseParallaxReturn = {
-  ref: React.RefObject<HTMLDivElement | null>;
+  ref: (node: HTMLDivElement | null) => void;
   y: MotionValue<number>;
   scale: MotionValue<number>;
 };
@@ -15,59 +15,73 @@ type UseParallaxReturn = {
  * - `strength`: how strong the movement is (0–1 good range)
  * - `invert`: reverse direction
  * - `spring`: whether to use spring animation (default: true). Set to false for linear motion without bounce.
+ *
+ * The element's document position is measured once (and again on resize), so scroll updates
+ * are pure arithmetic — no layout reads per frame.
  */
 export default function useParallax(
   strength: number = 0.5,
   invert: boolean = false,
   spring: boolean = true,
 ): UseParallaxReturn {
-  const ref = useRef<HTMLDivElement | null>(null);
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const { scrollY } = useScroll();
 
   // Always call hooks unconditionally (React rules)
-  const ySpring = useSpring(0);
-  const scaleSpring = useSpring(1);
   const yMotion = useMotionValue(0);
   const scaleMotion = useMotionValue(1);
-
-  // Select which motion values to use based on parameter
-  const y = spring ? ySpring : yMotion;
-  const scale = spring ? scaleSpring : scaleMotion;
+  const ySpring = useSpring(yMotion);
+  const scaleSpring = useSpring(scaleMotion);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const el = ref.current;
-      if (!el) return;
+    if (!el) return;
 
-      const rect = el.getBoundingClientRect();
-      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    let top = 0;
+    let height = 0;
+    let viewportHeight = 1;
 
+    const update = () => {
       // Compute how far from viewport center the element is (-1 to 1)
-      const center = rect.top + rect.height / 2;
+      const center = top + height / 2 - scrollY.get();
       const progress = (center - viewportHeight / 2) / viewportHeight;
       const clamped = Math.max(-1, Math.min(1, progress));
 
-      const distance = strength * 100;
       const direction = invert ? -1 : 1;
-      const offset = direction * clamped * distance;
-
-      y.set(offset);
+      yMotion.set(direction * clamped * strength * 100);
 
       // Slight scale effect, strongest when centered
-      const s = 1 + 0.05 * strength * (1 - Math.abs(clamped));
-      scale.set(s);
+      scaleMotion.set(1 + 0.05 * strength * (1 - Math.abs(clamped)));
     };
 
-    // Initial calculation
-    handleScroll();
+    const measure = () => {
+      // offsetTop ignores transforms, so the parallax offset doesn't feed back into the measurement
+      let offset = 0;
+      let node: HTMLElement | null = el;
+      while (node) {
+        offset += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+      top = offset;
+      height = el.offsetHeight;
+      viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      update();
+    };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
+    measure();
+
+    const unsubscribe = scrollY.on('change', update);
+    // Re-measure when content above shifts (page height changes) or the element resizes
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(document.body);
+    resizeObserver.observe(el);
+    window.addEventListener('resize', measure);
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      unsubscribe();
+      resizeObserver.disconnect();
+      window.removeEventListener('resize', measure);
     };
-  }, [strength, invert, spring, y, scale]);
+  }, [el, strength, invert, scrollY, yMotion, scaleMotion]);
 
-  return { ref, y, scale };
+  return { ref: setEl, y: spring ? ySpring : yMotion, scale: spring ? scaleSpring : scaleMotion };
 }

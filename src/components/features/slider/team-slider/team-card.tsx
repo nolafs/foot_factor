@@ -1,21 +1,20 @@
 'use client';
-import React, { useCallback, useLayoutEffect, useRef, forwardRef } from 'react';
+import React, { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, forwardRef } from 'react';
 import { type TeamCarouselSliceDefaultPrimaryMembersItem } from '@/prismic-types';
 import { PrismicNextImage } from '@prismicio/next';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { PrismicRichText } from '@prismicio/react';
-import { type HTMLMotionProps, motion, type MotionValue, useMotionValueEvent, useSpring } from 'framer-motion';
+import { type HTMLMotionProps, motion, useSpring } from 'framer-motion';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { isFilled } from '@prismicio/client';
 import TeamVideo from '@/components/features/slider/team-slider/team-video';
-import type { RectReadOnly } from 'react-use-measure';
 
 interface TeamCardProps {
   id: string;
   data: TeamCarouselSliceDefaultPrimaryMembersItem;
-  bounds: RectReadOnly;
-  scrollX: MotionValue<number>;
+  // Scroll container the card is clipped by; used as IntersectionObserver root
+  root: RefObject<HTMLDivElement | null>;
   onExpand?: (id: string, isExpanded: boolean) => void;
   onPlaying?: () => void;
   currentExpanded?: string | null;
@@ -23,27 +22,11 @@ interface TeamCardProps {
   onPlay: () => void;
 }
 
-// Helper: pure(ish) function that *still* reads DOM, but only used in effects
-function computeOpacityFor(element: HTMLElement, bounds: RectReadOnly): number {
-  if (!element || bounds.width === 0) return 1;
-
-  const rect = element.getBoundingClientRect();
-
-  if (rect.left < bounds.left) {
-    const diff = bounds.left - rect.left;
-    const percent = diff / rect.width;
-    return Math.max(0.5, 1 - percent);
-  } else if (rect.right > bounds.right) {
-    const diff = rect.right - bounds.right;
-    const percent = diff / rect.width;
-    return Math.max(0.5, 1 - percent);
-  } else {
-    return 1;
-  }
-}
+// 0.5 → 1 in 2% steps: opacity follows the visible fraction of the card, floored at 0.5
+const OPACITY_THRESHOLDS = Array.from({ length: 26 }, (_, i) => 0.5 + i * 0.02);
 
 export const TeamCard = forwardRef<HTMLDivElement, TeamCardProps & HTMLMotionProps<'div'>>(
-  ({ id, data, bounds, scrollX, onExpand, currentExpanded, isActive, onPlay }, forwardedRef) => {
+  ({ id, data, root, onExpand, currentExpanded, isActive, onPlay }, forwardedRef) => {
     const localRef = useRef<HTMLDivElement>(null);
 
     // Merge the forwarded ref with the local ref
@@ -66,22 +49,20 @@ export const TeamCard = forwardRef<HTMLDivElement, TeamCardProps & HTMLMotionPro
       damping: 23,
     });
 
-    // 🔹 3. Update opacity based on DOM + bounds in effects only
-    useLayoutEffect(() => {
+    // 🔹 3. Opacity follows how much of the card is visible inside the slider (no per-scroll layout reads)
+    useEffect(() => {
       const element = localRef.current;
       if (!element) return;
 
-      const value = computeOpacityFor(element, bounds);
-      opacity.set(value);
-    }, [bounds.left, bounds.right, bounds.width, opacity, bounds]);
-
-    useMotionValueEvent(scrollX, 'change', () => {
-      const element = localRef.current;
-      if (!element) return;
-
-      const value = computeOpacityFor(element, bounds);
-      opacity.set(value);
-    });
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry) opacity.set(Math.max(0.5, entry.intersectionRatio));
+        },
+        { root: root.current, threshold: [0, ...OPACITY_THRESHOLDS] },
+      );
+      observer.observe(element);
+      return () => observer.disconnect();
+    }, [opacity, root]);
 
     // 🔹 4. Toggle just notifies parent
     const toggleExpanded = () => {
@@ -100,7 +81,6 @@ export const TeamCard = forwardRef<HTMLDivElement, TeamCardProps & HTMLMotionPro
             'group relative flex flex-col rounded-3xl bg-white p-5 transition-shadow duration-700 ease-in-out hover:z-20 hover:shadow-[0px_4px_25px_0px_rgba(0,0,0,0.10)]'
           }>
           <motion.div
-            layout
             initial={{
               width: '420px',
               maxWidth: '420px',

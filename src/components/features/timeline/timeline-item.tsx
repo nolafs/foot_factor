@@ -14,7 +14,7 @@ interface TimelineListItemProps {
 }
 
 export const TimelineListItem = ({ data, isEven = false }: TimelineListItemProps) => {
-  const { containerRef, triggerRef, scheduleRefresh } = useTextAnimation({ enabled: true, refreshDelay: 200 });
+  const { containerRef, triggerRef } = useTextAnimation({ enabled: true, refreshDelay: 200 });
 
   const lineControl = useAnimation();
   const handleAnimationComplete = () => {
@@ -34,9 +34,6 @@ export const TimelineListItem = ({ data, isEven = false }: TimelineListItemProps
         whileInView="onscreen"
         viewport={{ once: true, amount: 0.7 }}
         variants={isEven ? scrollLeftVariants : scrollRightVariants}
-        onAnimationStart={() => {
-          scheduleRefresh();
-        }}
         onAnimationComplete={handleAnimationComplete}>
         <div
           ref={triggerRef}
